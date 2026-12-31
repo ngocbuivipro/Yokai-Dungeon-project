@@ -725,7 +725,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Player.PlayerMovement
   _moveSpeed: 6
+  _dashSpeed: 16
+  _dashDuration: 0.15
+  _dashCooldown: 0.6
+  _aimPivot: {fileID: 1541750278}
+  _spriteRenderer: {fileID: 1874865459}
   _moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _dashAction: {fileID: -7471211009204490832, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &1874865462
 MonoBehaviour:
   m_ObjectHideFlags: 0
