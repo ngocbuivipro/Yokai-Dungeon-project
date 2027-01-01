@@ -1,6 +1,6 @@
 # YokaiDungeon — Game Design Document (Mini GDD)
 
-**Version:** 0.3 · **Updated:** 2026-12-31 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log)
+**Version:** 0.4 · **Updated:** 2027-01-01 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log)
 
 ---
 
@@ -41,8 +41,8 @@ Di chuyển & Chiến đấu trong phòng → Hạ toàn bộ Yokai → Nhận O
 
 | Feature | Status | Scope | Summary | Docs |
 |---|---|---|---|---|
-| Player Movement & Dash | designed | MVP | Di chuyển 8 hướng, Dash có i-frame & cooldown, aim theo chuột `[ASSUMPTION: moveSpeed=6, dashSpeed=16, dashDuration=0.15s]` | — |
-| Combat & Hitbox | idea | MVP | Đánh cận chiến (Katana arc) + bắn bùa (Ofuda projectile), `IDamageable`, knockback, hit-stop | — |
+| Player Movement & Dash | implemented | MVP | Di chuyển 8 hướng, Dash có i-frame & cooldown, aim theo chuột (`moveSpeed=6`, `dashSpeed=16`, `dashDuration=0.15s`) | — |
+| Combat & Hitbox | in progress | MVP | Đánh cận chiến (Katana) + bắn bùa (Ofuda), `IDamageable`, `HealthComponent` (còn knockback & hit-stop ở M2) | — |
 | Yokai Enemies & AI | idea | MVP | 3 loại Yokai cơ bản (Melee rusher, Ranged shooter, Charger có telegraph) + 1 Boss | — |
 | Dungeon Room Flow | idea | MVP | Sinh hoặc nối chuỗi phòng (Combat, Reward, Boss), khóa cửa khi chiến đấu, mở cửa khi clear | — |
 | Omamori (Run Upgrades) | idea | MVP | Hệ thống buff/modifier gắn theo run, chọn 1 trong 3 sau khi clear phòng | — |
@@ -53,7 +53,7 @@ Di chuyển & Chiến đấu trong phòng → Hạ toàn bộ Yokai → Nhận O
 ---
 
 ## Milestones
-1. **M1 — Greybox Core Loop:** Player di chuyển + Dash + đánh cận chiến/tầm xa trên 1 phòng greybox (Tilemap đơn giản), 1 Enemy dummy có HP và đánh trả cơ bản · **Done when:** Chạy được Play Mode, điều khiển mượt, đánh chết enemy và nhận sát thương ngược lại không lỗi Console.
+1. **M1 — Greybox Core Loop [DONE]:** Player di chuyển + Dash + đánh cận chiến/tầm xa trên 1 phòng greybox, `HealthComponent` + `EnemyDummy` đánh trả cơ bản.
 2. **M2 — Combat Feel & Yokai AI:** Hoàn thiện 3 loại Yokai với telegraph, Object Pool cho đạn/VFX, Camera shake + hit-stop, EditMode tests cho công thức damage/stat.
 3. **M3 — Roguelite Run Loop:** Nối 4–6 phòng + 1 phòng Boss, hệ thống chọn Omamori, màn hình Victory/Game Over và nút Play Again.
 4. **M4 — Pixel Art, Audio & Polish:** Thay sprite pixel art Nhật Bản, Tilemap hoàn chỉnh, SFX/BGM qua AudioMixer, build Windows `.exe` chạy ổn định 60 FPS.
@@ -80,6 +80,7 @@ Di chuyển & Chiến đấu trong phòng → Hạ toàn bộ Yokai → Nhận O
 ---
 
 ## Change log
+- **0.4 (2027-01-01):** Hoàn thành Milestone 1 (Greybox Core Loop); cập nhật trạng thái `Player Movement & Dash` (`implemented`) và `Combat & Hitbox` (`in progress`).
 - **0.3 (2026-12-31):** Chốt sinh map dạng Hybrid (D-006), hoàn tất các câu hỏi mở giai đoạn setup.
 - **0.2 (2026-12-31):** Chốt Mouse-Aim (D-004) và cấu trúc 1 tầng 5–6 phòng + 1 Boss (D-005).
 - **0.1 (2026-12-31):** Khởi tạo Mini GDD từ giai đoạn setup project; ghi nhận D-001, D-002, D-003.
