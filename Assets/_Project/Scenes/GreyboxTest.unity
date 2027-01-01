@@ -599,9 +599,10 @@ GameObject:
   - component: {fileID: 1874865461}
   - component: {fileID: 1874865462}
   - component: {fileID: 1874865463}
+  - component: {fileID: 1874865464}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -798,6 +799,22 @@ MonoBehaviour:
     m_Bits: 64
   _attackPoint: {fileID: 1645652049}
   _attackAction: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &1874865464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874865456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ced2e99beef0f3f4aa4785e0f67b4a18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Player.PlayerRangedAttack
+  _ofudaPrefab: {fileID: 1361272744430989591, guid: 22f4e2415dfcb934f9152d57d9a3a01c, type: 3}
+  _firePoint: {fileID: 1645652049}
+  _fireCooldown: 0.4
+  _rangedAttackAction: {fileID: -6615206032559233110, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &1911794526
 GameObject:
   m_ObjectHideFlags: 0
