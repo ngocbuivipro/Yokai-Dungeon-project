@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using YokaiDungeon.Combat;
 
 namespace YokaiDungeon.Player
 {
@@ -27,6 +28,7 @@ namespace YokaiDungeon.Player
         public bool IsInvulnerable => _isDashing; //Property cho phép các script khác kiểm tra xem Player có đang bất tử (i-frame) không
 
         private Rigidbody2D _rb;
+        private HealthComponent _health;
         private Vector2 _moveInput;
 
         private bool _isDashing;
@@ -37,6 +39,7 @@ namespace YokaiDungeon.Player
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
+            _health = GetComponent<HealthComponent>();
         }
 
         private void OnEnable()
@@ -86,6 +89,8 @@ namespace YokaiDungeon.Player
         private void StartDash()
         {
             _isDashing = true;
+            _health?.SetInvulnerable(true);
+
             _dashTimer = _dashDuration;
             _cooldownTimer = _dashCooldown;
 
@@ -108,6 +113,7 @@ namespace YokaiDungeon.Player
         private void EndDash()
         {
             _isDashing = false;
+            _health?.SetInvulnerable(false);
             SetSpriteAlpha(1f);
         }
 

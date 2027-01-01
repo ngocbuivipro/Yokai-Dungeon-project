@@ -130,8 +130,10 @@ GameObject:
   - component: {fileID: 315295520}
   - component: {fileID: 315295519}
   - component: {fileID: 315295518}
+  - component: {fileID: 315295522}
+  - component: {fileID: 315295521}
   m_Layer: 6
-  m_Name: Square
+  m_Name: EnemyDummy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -258,6 +260,32 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &315295521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315295517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af582604db3810a49a7b33045e6b3897, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Enemies.EnemyDummy
+  _contactDamage: 15
+--- !u!114 &315295522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315295517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cd91587c057f8441bd4dffaa4b11324, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Combat.HealthComponent
+  _maxHealth: 50
 --- !u!1 &442193889
 GameObject:
   m_ObjectHideFlags: 0
@@ -600,6 +628,7 @@ GameObject:
   - component: {fileID: 1874865462}
   - component: {fileID: 1874865463}
   - component: {fileID: 1874865464}
+  - component: {fileID: 1874865465}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -815,6 +844,19 @@ MonoBehaviour:
   _firePoint: {fileID: 1645652049}
   _fireCooldown: 0.4
   _rangedAttackAction: {fileID: -6615206032559233110, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &1874865465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874865456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cd91587c057f8441bd4dffaa4b11324, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Combat.HealthComponent
+  _maxHealth: 100
 --- !u!1 &1911794526
 GameObject:
   m_ObjectHideFlags: 0
