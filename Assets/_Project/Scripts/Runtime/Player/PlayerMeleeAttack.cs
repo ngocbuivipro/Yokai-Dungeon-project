@@ -6,10 +6,9 @@ namespace YokaiDungeon.Player
 {
     public class PlayerMeleeAttack : MonoBehaviour
     {
-        [Header("Attack Settings")]
-        [SerializeField] private float _damage = 25f;
-        [SerializeField] private float _attackRadius = 0.8f;
-        [SerializeField] private float _attackCooldown = 0.35f;
+        [Header("Stats")]
+        [SerializeField] private PlayerStatsSO _stats;
+
         [SerializeField] private LayerMask _enemyLayer;
 
         [Header("References")]
@@ -46,11 +45,11 @@ namespace YokaiDungeon.Player
 
         private void PerformAttack()
         {
-            if (_attackPoint == null) return;
-            _cooldownTimer = _attackCooldown;
+            if (_attackPoint == null || _stats == null) return;
+            _cooldownTimer = _stats.MeleeCooldown;
 
             //Quét tất cả Collider2D thuộc _enenmyLayer trong vòng tròn chém
-            Collider2D[] hits = Physics2D.OverlapCircleAll(_attackPoint.position, _attackRadius, _enemyLayer);
+            Collider2D[] hits = Physics2D.OverlapCircleAll(_attackPoint.position, _stats.MeleeRadius, _enemyLayer);
 
             foreach (Collider2D hit in hits)
             {
@@ -58,16 +57,16 @@ namespace YokaiDungeon.Player
                 if (hit.TryGetComponent(out IDamageable damageable))
                 {
                     Vector2 knockbackDir = (hit.transform.position - transform.position).normalized;
-                    damageable.TakeDamage(_damage, knockbackDir);
+                    damageable.TakeDamage(_stats.MeleeDamage, knockbackDir);
                 }
             }
         }
 
         private void OnDrawGizmosSelected()
         {
-            if (_attackPoint == null) return;
+            if (_attackPoint == null || _stats == null) return;
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(_attackPoint.position, _attackRadius);
+            Gizmos.DrawWireSphere(_attackPoint.position, _stats.MeleeRadius);
         }
 
     }

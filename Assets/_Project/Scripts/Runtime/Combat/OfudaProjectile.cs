@@ -17,6 +17,13 @@ namespace YokaiDungeon.Combat
             _rb = GetComponent<Rigidbody2D>();
         }
 
+        public void Initialize(float speed, float damage, float lifeTime)
+        {
+            _speed = speed;
+            _damage = damage; 
+            _lifeTime = lifeTime;
+        }
+
         private void Start()
         {
             _rb.linearVelocity = transform.right * _speed;

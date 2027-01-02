@@ -272,7 +272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af582604db3810a49a7b33045e6b3897, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Enemies.EnemyDummy
-  _contactDamage: 15
+  _stats: {fileID: 11400000, guid: fca3b3138d491e3499ea679e263a331c, type: 2}
 --- !u!114 &315295522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -787,10 +787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b605f9c6efe77c4595960e6d4154b2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Player.PlayerMovement
-  _moveSpeed: 6
-  _dashSpeed: 16
-  _dashDuration: 0.15
-  _dashCooldown: 0.6
+  _stats: {fileID: 11400000, guid: fa976a44c98ea8949aac49eb0a0f318e, type: 2}
   _aimPivot: {fileID: 1541750278}
   _spriteRenderer: {fileID: 1874865459}
   _moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
@@ -820,9 +817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c941705bbe5c16c4ab32ba9a0153c717, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Player.PlayerMeleeAttack
-  _damage: 25
-  _attackRadius: 0.8
-  _attackCooldown: 0.35
+  _stats: {fileID: 11400000, guid: fa976a44c98ea8949aac49eb0a0f318e, type: 2}
   _enemyLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -842,7 +837,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Player.PlayerRangedAttack
   _ofudaPrefab: {fileID: 1361272744430989591, guid: 22f4e2415dfcb934f9152d57d9a3a01c, type: 3}
   _firePoint: {fileID: 1645652049}
-  _fireCooldown: 0.4
+  _stats: {fileID: 11400000, guid: fa976a44c98ea8949aac49eb0a0f318e, type: 2}
   _rangedAttackAction: {fileID: -6615206032559233110, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &1874865465
 MonoBehaviour:

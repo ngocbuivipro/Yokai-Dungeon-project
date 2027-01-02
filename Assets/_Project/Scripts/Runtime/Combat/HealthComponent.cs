@@ -23,6 +23,13 @@ namespace YokaiDungeon.Combat
             _currentHealth = _maxHealth;
         }
 
+        public void Initialize(float maxHealth)
+        {
+            _maxHealth = Mathf.Max(1f, maxHealth);
+            _currentHealth = _maxHealth;
+            OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+        }
+
         public void SetInvulnerable(bool invulnerable)
         {
             _isInvulnerable = invulnerable;

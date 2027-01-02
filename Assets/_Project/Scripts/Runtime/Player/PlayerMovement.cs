@@ -7,13 +7,8 @@ namespace YokaiDungeon.Player
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerMovement : MonoBehaviour
     {
-        [Header("Movement Settings")]
-        [SerializeField] private float _moveSpeed = 6f;
-
-        [Header("Dash Settings")]
-        [SerializeField] private float _dashSpeed = 16f;
-        [SerializeField] private float _dashDuration = 0.15f;
-        [SerializeField] private float _dashCooldown = 0.6f;
+        [Header("Stats")]
+        [SerializeField] private PlayerStatsSO _stats;
 
         [Header("References")]
         [SerializeField] private Transform _aimPivot;
@@ -40,6 +35,11 @@ namespace YokaiDungeon.Player
         {
             _rb = GetComponent<Rigidbody2D>();
             _health = GetComponent<HealthComponent>();
+
+            if (_stats != null)
+            {
+                _health?.Initialize(_stats.MaxHealth);
+            } 
         }
 
         private void OnEnable()
@@ -88,11 +88,12 @@ namespace YokaiDungeon.Player
 
         private void StartDash()
         {
+            if (_stats == null) return;
             _isDashing = true;
             _health?.SetInvulnerable(true);
 
-            _dashTimer = _dashDuration;
-            _cooldownTimer = _dashCooldown;
+            _dashTimer = _stats.DashDuration;
+            _cooldownTimer =  _stats.DashCooldown;
 
             if (_moveInput.sqrMagnitude > 0.01f)
             {
@@ -127,13 +128,14 @@ namespace YokaiDungeon.Player
 
         private void FixedUpdate()
         {
+            if (_stats == null) return;
             if (_isDashing)
             {
-                _rb.linearVelocity = _dashDirection * _dashSpeed;
+                _rb.linearVelocity = _dashDirection * _stats.DashSpeed;
             }
             else
             {
-                _rb.linearVelocity = _moveInput.normalized * _moveSpeed;
+                _rb.linearVelocity = _moveInput.normalized * _stats.MoveSpeed;
             }
         }
     }

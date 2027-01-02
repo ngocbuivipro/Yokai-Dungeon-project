@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42537adf8beedac4aa8cb1f9696791b1, type: 3}
+  m_Name: DefaultPlayerStats
+  m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Player.PlayerStatsSO
+  _maxHealth: 100
+  _moveSpeed: 6
+  _dashSpeed: 16
+  _dashDuration: 0.15
+  _dashCooldown: 0.6
+  _meleeDamage: 25
+  _meleeRadius: 0.8
+  _meleeCooldown: 0.35
+  _rangedDamage: 15
+  _rangedCooldown: 0.4
+  _projectileSpeed: 14
+  _projectileLifeTime: 3

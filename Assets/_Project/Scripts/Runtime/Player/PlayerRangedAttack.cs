@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using YokaiDungeon.Combat;
 
 namespace YokaiDungeon.Player
 {
@@ -8,8 +9,7 @@ namespace YokaiDungeon.Player
         [Header("Ranged Settings")]
         [SerializeField] private GameObject _ofudaPrefab;
         [SerializeField] private Transform _firePoint;
-        [SerializeField] private float _fireCooldown = 0.4f;
-
+        [SerializeField] private PlayerStatsSO _stats;
         [Header("Input")]
         [SerializeField] private InputActionReference _rangedAttackAction;
 
@@ -39,9 +39,14 @@ namespace YokaiDungeon.Player
 
         private void FireOfuda()
         {
-            if (_ofudaPrefab == null || _firePoint == null) return;
-            _cooldownTimer = _fireCooldown;
-            Instantiate(_ofudaPrefab, _firePoint.position, _firePoint.rotation);
+            if (_ofudaPrefab == null || _firePoint == null || _stats == null) return;
+            _cooldownTimer = _stats.RangedCooldown;
+
+            GameObject ofudaObj = Instantiate(_ofudaPrefab, _firePoint.position, _firePoint.rotation);
+            if (ofudaObj.TryGetComponent(out OfudaProjectile projectile))
+            {
+                projectile.Initialize(_stats.ProjectileSpeed, _stats.RangedDamage, _stats.ProjectileLifeTime);            }
+
         }
     }
 
