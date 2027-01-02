@@ -119,6 +119,53 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &24088458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 24088460}
+  - component: {fileID: 24088459}
+  m_Layer: 0
+  m_Name: OfudaPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &24088459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24088458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d3a72cc48ec6fc40abc9f6648c215f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Combat.OfudaPool
+  _prefab: {fileID: 7725348436714301324, guid: 22f4e2415dfcb934f9152d57d9a3a01c, type: 3}
+  _defaultCapacity: 15
+  _maxSize: 50
+--- !u!4 &24088460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24088458}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &315295517
 GameObject:
   m_ObjectHideFlags: 0
@@ -835,7 +882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ced2e99beef0f3f4aa4785e0f67b4a18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YokaiDungeon.Player.PlayerRangedAttack
-  _ofudaPrefab: {fileID: 1361272744430989591, guid: 22f4e2415dfcb934f9152d57d9a3a01c, type: 3}
+  _ofudaPool: {fileID: 24088459}
   _firePoint: {fileID: 1645652049}
   _stats: {fileID: 11400000, guid: fa976a44c98ea8949aac49eb0a0f318e, type: 2}
   _rangedAttackAction: {fileID: -6615206032559233110, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
@@ -967,3 +1014,4 @@ SceneRoots:
   - {fileID: 315295520}
   - {fileID: 1874865460}
   - {fileID: 1911794529}
+  - {fileID: 24088460}

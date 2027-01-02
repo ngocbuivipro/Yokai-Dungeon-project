@@ -7,7 +7,7 @@ namespace YokaiDungeon.Player
     public class PlayerRangedAttack : MonoBehaviour
     {
         [Header("Ranged Settings")]
-        [SerializeField] private GameObject _ofudaPrefab;
+        [SerializeField] private OfudaPool _ofudaPool;
         [SerializeField] private Transform _firePoint;
         [SerializeField] private PlayerStatsSO _stats;
         [Header("Input")]
@@ -39,14 +39,11 @@ namespace YokaiDungeon.Player
 
         private void FireOfuda()
         {
-            if (_ofudaPrefab == null || _firePoint == null || _stats == null) return;
+            if (_ofudaPool == null || _firePoint == null || _stats == null) return;
             _cooldownTimer = _stats.RangedCooldown;
 
-            GameObject ofudaObj = Instantiate(_ofudaPrefab, _firePoint.position, _firePoint.rotation);
-            if (ofudaObj.TryGetComponent(out OfudaProjectile projectile))
-            {
-                projectile.Initialize(_stats.ProjectileSpeed, _stats.RangedDamage, _stats.ProjectileLifeTime);            }
-
+            OfudaProjectile projectile = _ofudaPool.Get(_firePoint.position, _firePoint.rotation);
+            projectile.Initialize(_stats.ProjectileSpeed, _stats.RangedDamage, _stats.ProjectileLifeTime);
         }
     }
 
